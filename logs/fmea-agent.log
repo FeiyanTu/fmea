@@ -1,0 +1,317 @@
+2026-06-05 09:27:55,427 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:27:55,428 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:28:36,659 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:28:36,660 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:28:36,660 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:28:37,897 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:28:39,036 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:28:39,425 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:28:39,425 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:28:39,425 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:28:39,426 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:28:40,488 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:29:20,078 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:29:20,078 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:29:20,078 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:29:21,332 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:29:22,679 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:29:23,063 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:29:23,063 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:29:23,063 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:29:23,064 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:29:24,047 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:29:37,130 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:29:37,131 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:33:02,837 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:33:02,838 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:33:02,838 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:33:04,090 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:33:05,165 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:33:05,554 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:33:05,555 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:33:05,555 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:33:05,558 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:33:06,654 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:36:14,028 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:36:14,028 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:36:14,028 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:36:15,313 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:36:16,610 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:36:17,026 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:36:17,027 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:36:17,028 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:36:17,029 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:36:18,103 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:36:31,937 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:36:32,989 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/runs "HTTP/2 201 Created"
+2026-06-05 09:37:10,905 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:37:10,983 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:40:00,907 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:40:00,908 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:40:00,908 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:40:02,204 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:40:03,432 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:40:03,815 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:40:03,815 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:40:03,815 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:40:03,816 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:40:04,917 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:43:19,920 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:43:19,920 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:43:19,920 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:43:21,189 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:43:22,552 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:43:22,949 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:43:22,950 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:43:22,950 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:43:22,952 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:43:24,056 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:44:11,198 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:44:11,752 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:44:13,425 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:44:16,398 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:44:17,436 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/runs "HTTP/2 201 Created"
+2026-06-05 09:47:19,512 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:47:19,513 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:47:19,513 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:47:20,775 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:47:22,098 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:47:22,479 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:47:22,480 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:47:22,480 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:47:22,481 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:47:23,495 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:48:27,051 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:48:27,051 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:48:27,051 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:48:28,299 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:48:29,777 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:48:30,166 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:48:30,167 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:48:30,167 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:48:30,168 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:48:31,206 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:48:46,909 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:48:46,995 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:49:15,764 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:49:15,765 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:49:15,765 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:49:17,015 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:49:18,131 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:49:18,526 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:49:18,526 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:49:18,527 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:49:18,528 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:49:19,535 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:49:38,285 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:49:38,376 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 09:54:14,693 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:54:14,694 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:54:14,694 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:54:15,997 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:54:17,238 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 09:54:17,629 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 09:54:17,629 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 09:54:17,629 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 09:54:17,630 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 09:54:18,712 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:12:08,821 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:12:08,822 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:12:08,822 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:12:10,104 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:12:11,171 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:12:11,575 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:12:11,576 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:12:11,576 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:12:11,578 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:12:12,723 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:12:45,529 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:12:46,281 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:12:48,078 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:12:50,808 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:12:51,854 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/runs "HTTP/2 201 Created"
+2026-06-05 10:14:06,714 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:09,571 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:12,578 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:15,421 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:16,146 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:16,954 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:20,429 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:21,076 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:23,435 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:24,305 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:29,115 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:14:30,214 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/runs "HTTP/2 201 Created"
+2026-06-05 10:15:05,771 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:08,803 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:11,019 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:13,002 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:14,954 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:18,335 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:18,369 [workflow.fmea_pipeline] INFO: [结构分析] 0% - 正在解析BOM并生成产品结构树...
+2026-06-05 10:15:22,598 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:22,600 [engine.llm_client] INFO: [LLM] Tool call success, length=355
+2026-06-05 10:15:22,601 [agents.step1_structure] INFO: Structure tree generated: 2 nodes
+2026-06-05 10:15:22,605 [workflow.fmea_pipeline] INFO: [结构分析] 100% - ✅ 结构分析完成：2个节点 (系统1/子系统0/组件0/零件1)
+2026-06-05 10:15:26,054 [httpx] INFO: HTTP Request: POST http://122.51.97.248:8788/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-05 10:15:27,168 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/runs "HTTP/2 201 Created"
+2026-06-05 10:29:49,763 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:29:49,764 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:29:49,765 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:29:51,522 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:29:55,622 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:29:56,327 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:29:56,328 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:29:56,329 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:29:56,333 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:30:34,171 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:30:34,172 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:30:34,172 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:30:36,136 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:31:32,326 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:31:32,327 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:31:32,329 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:31:32,332 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:33:48,123 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:33:48,123 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:33:48,123 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:33:49,800 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:33:51,063 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:33:59,030 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:33:59,031 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:33:59,031 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:34:00,619 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:34:01,955 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:34:02,920 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:34:02,920 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:34:02,920 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:34:02,922 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:34:04,125 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:34:15,129 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:34:15,129 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:34:15,129 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:34:16,862 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:34:18,163 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:34:18,635 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:34:18,635 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:34:18,636 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:34:18,637 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:34:19,801 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:35:31,705 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:35:31,706 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:35:31,707 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:35:33,501 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:35:34,889 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:35:35,499 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:35:35,499 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:35:35,499 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:35:35,501 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:35:36,860 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:37:36,360 [fmea.server] INFO: 项目 proj-20260605101248 步骤 01-structure-tree 数据已保存: D:\agent-fmea\fmea-agent\data\projects\proj-20260605101248\fmea\01-structure-tree.json
+2026-06-05 10:43:56,042 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:43:56,043 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:43:56,043 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:43:57,807 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:43:59,197 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:44:05,894 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:44:05,894 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:44:05,894 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:44:07,501 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:44:08,756 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:44:09,337 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:44:09,338 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:44:09,338 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:44:09,339 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:44:57,501 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:44:57,501 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:44:57,501 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:44:59,055 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:45:48,323 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:45:48,323 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:45:48,324 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:45:48,326 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:46:01,690 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:46:01,690 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:46:01,690 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:46:03,443 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:46:29,575 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:46:29,576 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:46:29,576 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:46:31,293 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:46:54,918 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:46:55,529 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:46:55,530 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:46:55,530 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:46:55,532 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:46:56,547 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:47:18,429 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:47:18,429 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:47:18,429 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:47:20,131 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:47:21,413 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:47:21,953 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:47:21,953 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:47:21,953 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:47:21,955 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:47:23,227 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:47:34,675 [workflow.fmea_pipeline] INFO: [规划准备] 0% - 正在解析项目信息和SOR文档...
+2026-06-05 10:47:34,676 [workflow.fmea_pipeline] INFO: [规划准备] 100% - ✅ 规划准备完成：test
+2026-06-05 10:47:34,676 [workflow.fmea_pipeline] INFO: [结构分析] 0% - 正在解析BOM并生成产品结构树...
+2026-06-05 10:47:34,676 [fmea.server] ERROR: Pipeline run failed: 请先上传BOM文件
+2026-06-05 10:48:13,100 [fmea.server] INFO: 创建项目: test (ID: test)
+2026-06-05 10:48:20,664 [fmea.server] INFO: 已删除项目: test
+2026-06-05 10:49:02,946 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:49:02,946 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:49:02,946 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:49:04,739 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:49:05,905 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:49:06,494 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:49:06,495 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:49:06,495 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:49:06,498 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:49:07,773 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:49:56,776 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:49:56,776 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:49:56,776 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:49:58,538 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:50:00,001 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:50:00,649 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:50:00,649 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:50:00,649 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:50:00,651 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:50:02,205 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:50:51,289 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:50:51,289 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:50:51,290 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:50:53,293 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:50:54,862 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:50:55,531 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:50:55,532 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:50:55,532 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:50:55,535 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:50:56,937 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:51:17,551 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:51:17,552 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:51:17,552 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:51:19,294 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:51:20,590 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:51:21,214 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:51:21,214 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:51:21,214 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:51:21,215 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:51:22,427 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:51:54,383 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:51:54,384 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:51:54,384 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:51:56,152 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:51:57,541 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:51:58,452 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:51:58,453 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:51:58,453 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:51:58,455 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:51:59,584 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"
+2026-06-05 10:52:23,429 [fmea.server] INFO: 日志文件: D:\agent-fmea\fmea-agent\logs\fmea-agent.log
+2026-06-05 10:52:23,429 [fmea.server] INFO: 数据库: SQLite (tmp/fmea_agent.db)
+2026-06-05 10:52:23,429 [fmea.server] INFO: ✅ 配置校验通过
+2026-06-05 10:52:25,313 [fmea.server] INFO: Using SQLite database (设置 FMEA_DB_URL 环境变量切换至 PostgreSQL)
+2026-06-05 10:52:26,577 [httpx] INFO: HTTP Request: POST https://os-api.agno.com/telemetry/os "HTTP/2 201 Created"

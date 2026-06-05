@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "node-001",
+      "name": "低压电池模块",
+      "part_number": "SOR-ZS32-X20-000003-000",
+      "level": "系统",
+      "parent_id": "",
+      "children": [],
+      "quantity": "1",
+      "material": "",
+      "specification": "",
+      "llm_generated": true,
+      "user_modified": false
+    },
+    {
+      "id": "node-002",
+      "name": "低压锂电池总成",
+      "part_number": "12352166",
+      "level": "零件",
+      "parent_id": "node-001",
+      "children": [],
+      "quantity": "1",
+      "material": "",
+      "specification": "",
+      "llm_generated": true,
+      "user_modified": false
+    }
+  ],
+  "llm_raw_output": "{\"nodes\": [{\"id\": \"node-001\", \"name\": \"低压电池模块\", \"partNumber\": \"SOR-ZS32-X20-000003-000\", \"level\": \"系统\", \"parentId\": \"\", \"quantity\": 1, \"material\": \"\", \"specification\": \"Low Voltage Battery Module\"}, {\"id\": \"node-002\", \"name\": \"低压锂电池总成\", \"partNumber\": \"12352166\", \"level\": \"零件\", \"parentId\": \"node-001\", \"quantity\": 1, \"material\": \"\", \"specification\": \"\"}]}",
+  "user_edited": false
+}

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMEA 智能分析工作台</title>
+<style>
+:root {
+  --bg: #f0f2f5;
+  --white: #ffffff;
+  --primary: #2563eb;
+  --primary-light: #dbeafe;
+  --primary-hover: #1d4ed8;
+  --success: #10b981;
+  --success-light: #dcfce7;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow: 0 4px 16px rgba(0,0,0,0.08);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --sidebar-w: 260px;
+  --chat-w: 380px;
+  --header-h: 54px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei","PingFang SC",sans-serif;
+  background: var(--bg);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ═══════════ Layout ═══════════ */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr var(--chat-w);
+  grid-template-rows: var(--header-h) 1fr;
+  grid-template-areas:
+    "header header header"
+    "sidebar content chat";
+  height: 100vh;
+  gap: 0;
+}
+
+/* Header */
+.header {
+  grid-area: header;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+}
+.header-logo {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white; flex-shrink: 0;
+}
+.header-title {
+  font-size: 16px; font-weight: 700; color: var(--text);
+}
+.header-subtitle {
+  font-size: 12px; color: var(--text-muted); margin-left: 8px;
+}
+.header-status {
+  margin-left: auto;
+  font-size: 12px; color: var(--success);
+  display: flex; align-items: center; gap: 6px;
+}
+.dot { width:7px; height:7px; background:var(--success); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ═══════════ Left Sidebar ═══════════ */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sidebar-section {
+  padding: 14px 16px 6px;
+}
+.sidebar-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.project-toolbar {
+  display: flex; gap: 6px; align-items: center;
+  padding: 0 12px 8px;
+}
+.project-search-input {
+  flex: 1; padding: 7px 10px; border: 1px solid var(--border);
+  border-radius: 20px; font-size: 12px; outline: none;
+  background: #f8fafc; transition: border-color 0.2s;
+}
+.project-search-input:focus { border-color: var(--primary); background: white; }
+.project-action-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--white); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary); font-weight: 700; flex-shrink: 0;
+  transition: all 0.15s;
+}
+.project-action-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+.project-list {
+  max-height: 200px; overflow-y: auto;
+  padding: 0 12px 8px;
+}
+.project-list::-webkit-scrollbar { width: 4px; }
+.project-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+.project-list-item {
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; font-size: 12px; color: var(--text-secondary);
+  display: flex; align-items: center; gap: 8px;
+  transition: background 0.15s; margin-bottom: 2px;
+}
+.project-list-item:hover { background: #f1f5f9; }
+.project-list-item.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+.project-list-item .item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-list-item .item-badge { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+.project-list-empty { text-align: center; font-size: 12px; color: var(--text-muted); padding: 12px; }
+
+.project-info-card {
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin: 0 12px 8px;
+  position: relative;
+}
+.project-info-card .proj-name {
+  font-size: 14px; font-weight: 700; color: var(--primary);
+  word-break: break-all; padding-right: 60px;
+}
+.project-info-card .proj-meta {
+  font-size: 11px; color: var(--text-secondary); margin-top: 4px;
+  display: flex; gap: 12px;
+}
+.proj-actions {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; gap: 4px;
+}
+.proj-btn {
+  width: 26px; height: 26px; border-radius: 50%; border: none;
+  cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.8); transition: background 0.15s;
+}
+.proj-btn:hover { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.proj-btn.danger:hover { background: #fee2e2; }
+
+/* ═══════ Dialog ═══════ */
+.dialog-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  z-index: 100; display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s;
+}
+.dialog-box {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 24px; width: 380px; max-width: 90vw;
+}
+.dialog-box h3 { font-size: 16px; margin-bottom: 16px; color: var(--text); }
+.dialog-box input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; outline: none;
+  margin-bottom: 12px;
+}
+.dialog-box input:focus { border-color: var(--primary); }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.dialog-actions button {
+  padding: 8px 18px; border-radius: var(--radius-sm); font-size: 13px;
+  border: 1px solid var(--border); cursor: pointer; transition: all 0.15s;
+  background: white; color: var(--text-secondary);
+}
+.dialog-actions button.primary { background: var(--primary); color: white; border-color: var(--primary); }
+.dialog-actions button.primary:hover { background: var(--primary-hover); }
+.dialog-actions button.danger { background: var(--danger); color: white; border-color: var(--danger); }
+.dialog-actions button.danger:hover { background: #dc2626; }
+
+.step-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.step-nav::-webkit-scrollbar { width: 4px; }
+.step-nav::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+
+.step-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.step-nav-item:hover { background: #f8fafc; }
+.step-nav-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+.step-nav-item.done { color: var(--success); }
+.step-nav-item.done .step-icon { background: var(--success-light); color: var(--success); }
+.step-nav-item.active .step-icon { background: var(--primary-light); color: var(--primary); }
+.step-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: #f1f5f9; color: var(--text-muted);
+  flex-shrink: 0;
+}
+.step-label { line-height: 1.3; }
+.step-label small { display: block; font-size: 10px; color: var(--text-muted); font-weight: 400; }
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+.btn-pill {
+  flex: 1; padding: 8px 0; border: none; border-radius: 20px;
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.btn-pill.primary { background: var(--primary); color: white; }
+.btn-pill.primary:hover { background: var(--primary-hover); }
+.btn-pill.secondary { background: #f1f5f9; color: var(--text-secondary); }
+.btn-pill.secondary:hover { background: #e2e8f0; }
+
+/* ═══════════ Center Content ═══════════ */
+.content {
+  grid-area: content;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.content-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.content-toolbar .tab-title {
+  font-size: 16px; font-weight: 700; color: var(--text);
+}
+.content-toolbar .tab-subtitle {
+  font-size: 12px; color: var(--text-muted);
+}
+.content-toolbar .toolbar-actions {
+  margin-left: auto;
+  display: flex; gap: 8px;
+}
+.btn-tool {
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 12px; cursor: pointer; transition: all 0.15s;
+  background: var(--white); color: var(--text-secondary);
+  display: flex; align-items: center; gap: 4px;
+}
+.btn-tool:hover { background: #f8fafc; border-color: #cbd5e1; }
+.btn-tool.primary { background: var(--primary); color: white; border-color: var(--primary); }
+.btn-tool.primary:hover { background: var(--primary-hover); }
+.btn-tool.success { background: var(--success); color: white; border-color: var(--success); }
+.btn-tool.success:hover { background: #059669; }
+
+.content-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+.content-body::-webkit-scrollbar { width: 6px; }
+.content-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Welcome / Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state .empty-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.6; }
+.empty-state h2 { font-size: 20px; color: var(--text-secondary); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; max-width: 400px; line-height: 1.6; }
+
+/* Data tables */
+.data-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.data-card-header {
+  padding: 12px 16px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.data-card-body { padding: 0; overflow-x: auto; }
+
+.editable-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.editable-table th {
+  background: #f8fafc;
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.editable-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--text);
+}
+.editable-table tr:hover td { background: #fafbff; }
+.editable-table td[contenteditable="true"] {
+  cursor: text;
+  outline: none;
+  border-radius: 2px;
+  min-width: 60px;
+}
+.editable-table td[contenteditable="true"]:focus {
+  background: #eff6ff;
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+/* RPN color coding */
+.rpn-h { background: #fee2e2 !important; color: #991b1b !important; font-weight: 700; }
+.rpn-m { background: #fef3c7 !important; color: #92400e !important; font-weight: 600; }
+.rpn-l { background: #dcfce7 !important; color: #166534 !important; }
+
+/* Structure tree */
+.tree-view { padding: 8px 0; }
+.tree-node {
+  padding: 8px 12px 8px calc(12px + var(--level, 0) * 24px);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px;
+  border-bottom: 1px solid #f8fafc;
+  transition: background 0.15s;
+}
+.tree-node:hover { background: #f8fafc; }
+.tree-node .node-badge {
+  font-size: 10px; padding: 2px 8px; border-radius: 10px;
+  font-weight: 500; white-space: nowrap;
+}
+.badge-system { background: #dbeafe; color: #1e40af; }
+.badge-subsystem { background: #e9d5ff; color: #6b21a8; }
+.badge-component { background: #fef3c7; color: #92400e; }
+.badge-part { background: #f1f5f9; color: #475569; }
+
+/* Function network */
+.func-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+.func-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+.func-card .func-title {
+  font-weight: 600; color: var(--primary); margin-bottom: 6px; font-size: 13px;
+}
+.func-card .func-detail { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+/* Summary stats banner */
+.stats-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-card .stat-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.stat-card .stat-value { font-size: 24px; font-weight: 700; color: var(--text); }
+.stat-card .stat-label { font-size: 11px; color: var(--text-muted); }
+
+/* ═══════════ Right Chat Panel ═══════════ */
+.chat-panel {
+  grid-area: chat;
+  background: var(--white);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chat-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.chat-header .agent-avatar {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg,#2563eb,#7c3aed);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: white;
+}
+.chat-header .agent-name { font-size: 14px; font-weight: 600; }
+.chat-header .agent-status { font-size: 11px; color: var(--success); }
+.chat-toggle {
+  margin-left: auto; width: 28px; height: 28px; border: none;
+  background: #f1f5f9; border-radius: 6px; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+}
+.chat-toggle:hover { background: #e2e8f0; }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+
+.chat-msg {
+  display: flex; gap: 8px;
+  animation: fadeIn 0.25s ease;
+  max-width: 100%;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-msg-avatar {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.chat-msg.user .chat-msg-avatar { background: var(--primary); color: white; }
+.chat-msg.assistant .chat-msg-avatar { background: linear-gradient(135deg,#2563eb,#7c3aed); color: white; }
+.chat-msg-bubble {
+  padding: 8px 12px; border-radius: var(--radius-sm);
+  font-size: 13px; line-height: 1.55;
+  word-break: break-word;
+  max-width: 85%;
+}
+.chat-msg.user .chat-msg-bubble { background: var(--primary); color: white; }
+.chat-msg.assistant .chat-msg-bubble { background: #f1f5f9; color: var(--text); }
+
+.chat-msg-bubble h1,.chat-msg-bubble h2,.chat-msg-bubble h3 { font-size:14px; margin:6px 0 4px; }
+.chat-msg-bubble table { border-collapse:collapse; width:100%; margin:4px 0; font-size:11px; }
+.chat-msg-bubble th,.chat-msg-bubble td { border:1px solid #ddd; padding:4px 6px; text-align:left; }
+.chat-msg-bubble th { background:#f8fafc; }
+.chat-msg-bubble code { background:rgba(0,0,0,0.07); padding:1px 4px; border-radius:3px; font-size:12px; }
+.chat-msg-bubble pre { background:#1e293b; color:#e2e8f0; padding:8px; border-radius:6px; font-size:11px; overflow-x:auto; }
+
+.chat-typing { display:flex; gap:4px; padding:6px 0; }
+.chat-typing span {
+  width:5px; height:5px; background:var(--text-muted); border-radius:50%;
+  animation: typing 1.4s infinite;
+}
+.chat-typing span:nth-child(2){ animation-delay:0.2s; }
+.chat-typing span:nth-child(3){ animation-delay:0.4s; }
+@keyframes typing { 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-5px);opacity:1} }
+
+.chat-input-area {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+.chat-input-area textarea {
+  flex: 1; padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: 20px; font-size: 13px; resize: none;
+  font-family: inherit; min-height: 38px; max-height: 100px;
+  outline: none; transition: border-color 0.2s;
+  background: #f8fafc;
+}
+.chat-input-area textarea:focus { border-color: var(--primary); background: white; }
+.chat-send-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: none;
+  background: var(--primary); color: white; font-size: 16px; cursor: pointer;
+  transition: background 0.2s; flex-shrink: 0;
+}
+.chat-send-btn:hover { background: var(--primary-hover); }
+.chat-send-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+/* Toast */
+.toast {
+  position: fixed; top: 20px; right: 20px; z-index: 1000;
+  padding: 12px 20px; border-radius: var(--radius-sm);
+  color: white; font-size: 13px;
+  box-shadow: var(--shadow);
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--primary); }
+
+/* Responsive collapse */
+@media (max-width: 1200px) {
+  .app { grid-template-columns: 0 1fr var(--chat-w); }
+  .sidebar.collapsed { display: none; }
+}
+
+/* Resizer handles */
+.resize-handle {
+  position: absolute; top: 0; bottom: 0;
+  width: 5px; cursor: col-resize; z-index: 5;
+}
+.resize-handle:hover, .resize-handle.active { background: var(--primary); opacity: 0.3; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ═══════════ Header ═══════════ -->
+  <div class="header">
+    <div class="header-logo">⚙️</div>
+    <div class="header-title">FMEA 智能分析工作台</div>
+    <div class="header-subtitle">AIAG-VDA 7步DFMEA</div>
+    <div class="header-status"><div class="dot"></div>在线</div>
+  </div>
+
+  <!-- ═══════════ Left Sidebar ═══════════ -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">项目信息</div>
+    </div>
+    <!-- Project Search & Create -->
+    <div class="project-toolbar">
+      <input type="text" class="project-search-input" id="projectSearchInput"
+        placeholder="🔍 搜索项目..." oninput="onProjectSearch()">
+      <button class="project-action-btn" onclick="showCreateDialog()" title="新建项目">+</button>
+    </div>
+    <!-- Project List -->
+    <div class="project-list" id="projectList">
+      <div class="project-list-empty">暂无项目</div>
+    </div>
+    <!-- Current Project Info Card -->
+    <div class="project-info-card" id="projectInfoCard" style="display:none">
+      <div class="proj-name" id="projNameText">未创建项目</div>
+      <div class="proj-meta">
+        <span id="projType">-</span>
+        <span id="projStep">-</span>
+      </div>
+      <div class="proj-actions">
+        <button class="proj-btn" onclick="showRenameDialog()" title="重命名">✏️</button>
+        <button class="proj-btn danger" onclick="confirmDeleteProject()" title="删除">🗑️</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">分析步骤</div>
+    </div>
+    <nav class="step-nav" id="stepNav">
+      <div class="step-nav-item active" data-step="planning" onclick="switchTab('planning')">
+        <div class="step-icon">0</div>
+        <div class="step-label">规划准备<small>项目信息 / SOR文档</small></div>
+      </div>
+      <div class="step-nav-item" data-step="structure" onclick="switchTab('structure')">
+        <div class="step-icon">1</div>
+        <div class="step-label">结构分析<small>产品结构树 / BOM</small></div>
+      </div>
+      <div class="step-nav-item" data-step="function" onclick="switchTab('function')">
+        <div class="step-icon">2</div>
+        <div class="step-label">功能分析<small>功能网络 / 关系矩阵</small></div>
+      </div>
+      <div class="step-nav-item" data-step="failure" onclick="switchTab('failure')">
+        <div class="step-icon">3</div>
+        <div class="step-label">失效分析<small>失效链 / 严重度评估</small></div>
+      </div>
+      <div class="step-nav-item" data-step="risk" onclick="switchTab('risk')">
+        <div class="step-icon">4</div>
+        <div class="step-label">风险评估<small>RPN / AP等级判定</small></div>
+      </div>
+      <div class="step-nav-item" data-step="optimization" onclick="switchTab('optimization')">
+        <div class="step-icon">5</div>
+        <div class="step-label">优化措施<small>改进建议 / 行动计划</small></div>
+      </div>
+      <div class="step-nav-item" data-step="report" onclick="switchTab('report')">
+        <div class="step-icon">6</div>
+        <div class="step-label">最终报告<small>DFMEA Excel / 汇总</small></div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ═══════════ Center Content ═══════════ -->
+  <div class="content" id="contentArea">
+    <div class="content-toolbar">
+      <div class="tab-title" id="tabTitle">欢迎使用</div>
+      <div class="tab-subtitle" id="tabSubtitle"></div>
+      <div class="toolbar-actions" id="toolbarActions">
+        <button class="btn-tool primary" onclick="saveCurrentTab()" id="btnSave" style="display:none">💾 保存</button>
+        <button class="btn-tool" onclick="refreshCurrentTab()" id="btnRefresh" style="display:none">🔄 刷新</button>
+      </div>
+    </div>
+    <div class="content-body" id="contentBody">
+      <div class="empty-state">
+        <div class="empty-icon">🔬</div>
+        <h2>FMEA 智能分析工作台</h2>
+        <p>在右侧对话框与 AI 助手交流，智能体将自动执行 FMEA 七步分析流程。分析结果将在此处展示，你可以直接编辑和保存。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ Right Chat Panel ═══════════ -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="agent-avatar">🤖</div>
+      <div>
+        <div class="agent-name">FMEA 专家</div>
+        <div class="agent-status" id="agentStatus">在线</div>
+      </div>
+      <button class="chat-toggle" onclick="toggleChat()" title="折叠/展开">◀</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+      <textarea id="chatInput" placeholder="输入消息或指令..." rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+      <button class="chat-send-btn" onclick="sendChat()" id="chatSendBtn">↑</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// Constants & State
+// ═══════════════════════════════════════════════════════════
+const AGUI_URL = '/agui/agui';
+const API_BASE = '/api';
+
+let state = {
+  projectId: null,
+  projectName: null,
+  currentStep: 0,
+  currentTab: 'planning',
+  threadId: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(),
+  allMessages: [],
+  stepData: {},  // cached step data
+  isStreaming: false,
+};
+
+// ═══════════════════════════════════════════════════════════
+// Tab Management
+// ═══════════════════════════════════════════════════════════
+const tabConfig = {
+  planning:  { title: '规划准备',  subtitle: '项目信息 / SOR文档解析 / 边界条件', icon: '📋' },
+  structure: { title: '结构分析',  subtitle: '产品结构树 / BOM层级 / 组件清单', icon: '🌳' },
+  function:  { title: '功能分析',  subtitle: '功能网络 / 上下级要求 / 功能关系', icon: '🔗' },
+  failure:   { title: '失效分析',  subtitle: '失效链 / 失效模式 FM / 失效影响 FE', icon: '⚠️' },
+  risk:      { title: '风险评估',  subtitle: 'SOD评分 / RPN计算 / AP等级判定', icon: '🎯' },
+  optimization: { title: '优化措施', subtitle: '改进建议 / 责任人 / 完成日期', icon: '🔧' },
+  report:    { title: '最终报告',  subtitle: 'DFMEA完整报告 / Excel导出', icon: '📊' },
+};
+
+function switchTab(tab) {
+  state.currentTab = tab;
+  const cfg = tabConfig[tab] || { title: tab, subtitle: '' };
+  document.getElementById('tabTitle').textContent = cfg.icon + ' ' + cfg.title;
+  document.getElementById('tabSubtitle').textContent = cfg.subtitle;
+  document.getElementById('btnSave').style.display = state.projectId ? '' : 'none';
+  document.getElementById('btnRefresh').style.display = state.projectId ? '' : 'none';
+
+  // Update sidebar active
+  document.querySelectorAll('.step-nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.step === tab);
+  });
+
+  // Load and render data
+  if (state.projectId) {
+    loadTabData(tab);
+  } else {
+    document.getElementById('contentBody').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">💬</div>
+        <h2>尚未创建项目</h2>
+        <p>请在右侧对话框告诉 AI 助手你的项目信息，例如："我要对电动汽车电池包做 DFMEA 分析"</p>
+      </div>`;
+  }
+}
+
+async function loadTabData(tab) {
+  const body = document.getElementById('contentBody');
+  if (!state.projectId) return;
+
+  body.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted)">⏳ 加载中...</div>';
+
+  try {
+    const stepName = tab === 'planning' ? '00-planning'
+      : tab === 'structure' ? '01-structure-tree'
+      : tab === 'function' ? '02-function'
+      : tab === 'failure' ? '03-failure'
+      : tab === 'risk' ? '04-risk'
+      : tab === 'optimization' ? '05-optimization'
+      : '06-report';
+
+    const resp = await fetch(`${API_BASE}/projects/${state.projectId}/step-data/${stepName}`);
+    if (!resp.ok) {
+      body.innerHTML = `<div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>暂无数据</h2>
+        <p>该步骤尚未生成数据，请在对话框中引导 AI 完成此步骤。</p>
+      </div>`;
+      state.stepData[tab] = null;
+      return;
+    }
+    const data = await resp.json();
+    state.stepData[tab] = data;
+    renderTabContent(tab, data);
+  } catch (e) {
+    body.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">❌</div>
+      <h2>加载失败</h2>
+      <p>${e.message}</p>
+    </div>`;
+  }
+}
+
+function refreshCurrentTab() {
+  loadTabData(state.currentTab);
+  showToast('已刷新', 'info');
+}
+
+// ═══════════════════════════════════════════════════════════
+// Content Renderers
+// ═══════════════════════════════════════════════════════════
+function renderTabContent(tab, data) {
+  const body = document.getElementById('contentBody');
+  switch (tab) {
+    case 'planning': renderPlanning(body, data); break;
+    case 'structure': renderStructure(body, data); break;
+    case 'function': renderFunction(body, data); break;
+    case 'failure': renderFailure(body, data); break;
+    case 'risk': renderRisk(body, data); break;
+    case 'optimization': renderOptimization(body, data); break;
+    case 'report': renderReport(body, data); break;
+    default: body.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+  }
+}
+
+function renderPlanning(body, data) {
+  const team = (data.team_members || []).join(', ');
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">📋</div><div><div class="stat-value">${data.fmea_type || '-'}</div><div class="stat-label">FMEA 类型</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#dcfce7">🏭</div><div><div class="stat-value">${data.product_type || '-'}</div><div class="stat-label">产品类型</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fef3c7">👥</div><div><div class="stat-value">${(data.team_members || []).length || 0}</div><div class="stat-label">团队成员</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#e9d5ff">📐</div><div><div class="stat-value">${(data.applicable_standards || []).length || 0}</div><div class="stat-label">适用标准</div></div></div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-header">📋 项目基本信息</div>
+      <div class="data-card-body" style="padding:16px">
+        <table class="editable-table">
+          <tr><th style="width:120px">字段</th><th>内容</th></tr>
+          <tr><td>项目名称</td><td contenteditable="true" data-field="name">${esc(data.name || '')}</td></tr>
+          <tr><td>FMEA 类型</td><td contenteditable="true" data-field="fmea_type">${esc(data.fmea_type || '')}</td></tr>
+          <tr><td>零件号</td><td contenteditable="true" data-field="part_number">${esc(data.part_number || '')}</td></tr>
+          <tr><td>描述</td><td contenteditable="true" data-field="description">${esc(data.description || '')}</td></tr>
+          <tr><td>产品类型</td><td contenteditable="true" data-field="product_type">${esc(data.product_type || '')}</td></tr>
+          <tr><td>团队成员</td><td contenteditable="true" data-field="team_members">${esc(team)}</td></tr>
+        </table>
+      </div>
+    </div>
+    ${data.applicable_standards ? `
+    <div class="data-card">
+      <div class="data-card-header">📐 适用标准</div>
+      <div class="data-card-body" style="padding:12px">
+        <ul style="list-style:disc;padding-left:24px;font-size:13px">
+          ${(data.applicable_standards||[]).map(s => `<li style="margin:4px 0">${esc(s)}</li>`).join('')}
+        </ul>
+      </div>
+    </div>` : ''}
+    ${data.key_specs ? `
+    <div class="data-card">
+      <div class="data-card-header">⚙️ 关键规格</div>
+      <div class="data-card-body" style="padding:12px">
+        <ul style="list-style:disc;padding-left:24px;font-size:13px">
+          ${(data.key_specs||[]).map(s => `<li style="margin:4px 0">${esc(s)}</li>`).join('')}
+        </ul>
+      </div>
+    </div>` : ''}
+  `;
+}
+
+function renderStructure(body, data) {
+  const nodes = data.nodes || [];
+  const summary = data.get_summary ? data : { nodes: nodes, total: nodes.length };
+  const levelCount = {};
+  nodes.forEach(n => { levelCount[n.level] = (levelCount[n.level] || 0) + 1; });
+
+  const levelBadges = { '系统':'badge-system', '子系统':'badge-subsystem', '组件':'badge-component', '零件':'badge-part' };
+
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">📦</div><div><div class="stat-value">${nodes.length}</div><div class="stat-label">总节点数</div></div></div>
+      ${Object.entries(levelCount).map(([lvl, cnt]) => `
+      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9">🔹</div><div><div class="stat-value">${cnt}</div><div class="stat-label">${lvl}</div></div></div>
+      `).join('')}
+    </div>
+    <div class="data-card">
+      <div class="data-card-header">🌳 产品结构树</div>
+      <div class="data-card-body">
+        <div class="tree-view">
+          ${renderTreeNodes(nodes, levelBadges)}
+        </div>
+      </div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-header">📋 组件清单（可编辑）</div>
+      <div class="data-card-body">
+        <table class="editable-table">
+          <thead><tr>
+            <th>ID</th><th>名称</th><th>层级</th><th>零件号</th><th>数量</th><th>材料</th><th>规格</th>
+          </tr></thead>
+          <tbody>
+            ${nodes.map((n,i) => `
+            <tr>
+              <td>${esc(n.id||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="name">${esc(n.name||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="level">${esc(n.level||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="part_number">${esc(n.part_number||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="quantity">${n.quantity||1}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="material">${esc(n.material||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="specification">${esc(n.specification||'')}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTreeNodes(nodes, badges, parentId = '') {
+  return nodes.filter(n => n.parent_id === parentId || (!n.parent_id && !parentId)).map(n => {
+    const escaped = (s) => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return `
+      <div class="tree-node" style="--level:0" contenteditable="false">
+        <span>📁</span>
+        <span contenteditable="true" style="flex:1">${escaped(n.name)}</span>
+        <span class="node-badge ${badges[n.level]||'badge-part'}">${escaped(n.level||'零件')}</span>
+      </div>
+      ${renderTreeNodes(nodes, badges, n.id)}
+    `;
+  }).join('');
+}
+
+function renderFunction(body, data) {
+  const items = data.items || [];
+  const network = data.function_network || {};
+  const relations = network.relations || [];
+
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">🔗</div><div><div class="stat-value">${items.length}</div><div class="stat-label">功能分析项</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#e9d5ff">🔀</div><div><div class="stat-value">${relations.length}</div><div class="stat-label">功能关系</div></div></div>
+    </div>
+    ${items.length > 0 ? `
+    <div class="func-grid">
+      ${items.map(item => `
+      <div class="func-card">
+        <div class="func-title">${esc(item.component_name || item.node_name || '')}</div>
+        <div class="func-detail">
+          ${item.higher_level_function ? `<div>⬆️ 上级要求: ${esc(item.higher_level_function)}</div>` : ''}
+          ${item.focus_function ? `<div>🎯 关键功能: ${esc(item.focus_function)}</div>` : ''}
+          ${item.lower_level_function ? `<div>⬇️ 下级要求: ${esc(item.lower_level_function)}</div>` : ''}
+        </div>
+      </div>`).join('')}
+    </div>` : '<div class="empty-state"><p>暂无功能分析数据</p></div>'}
+    <div class="data-card" style="margin-top:16px">
+      <div class="data-card-header">📋 功能分析表（可编辑）</div>
+      <div class="data-card-body">
+        <table class="editable-table">
+          <thead><tr><th>组件</th><th>上级要求</th><th>关键功能</th><th>下级要求</th></tr></thead>
+          <tbody>
+            ${items.map((item,i) => `
+            <tr>
+              <td contenteditable="true" data-idx="${i}" data-field="component_name">${esc(item.component_name||item.node_name||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="higher_level_function">${esc(item.higher_level_function||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="focus_function">${esc(item.focus_function||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="lower_level_function">${esc(item.lower_level_function||'')}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFailure(body, data) {
+  const items = data.items || [];
+  const highSev = items.filter(i => (i.severity || 0) >= 7).length;
+
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#fee2e2">⚠️</div><div><div class="stat-value">${items.length}</div><div class="stat-label">失效链总数</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:${highSev>0?'#fecaca':'#dcfce7'}">🔥</div><div><div class="stat-value" style="color:${highSev>0?'#dc2626':'#16a34a'}">${highSev}</div><div class="stat-label">高严重度 (S≥7)</div></div></div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-header">⚠️ 失效链分析（可编辑）</div>
+      <div class="data-card-body">
+        <table class="editable-table">
+          <thead><tr>
+            <th>失效模式 (FM)</th><th>失效影响 (FE)</th><th>失效原因 (FC)</th><th>严重度 S</th><th>组件</th>
+          </tr></thead>
+          <tbody>
+            ${items.map((item,i) => `
+            <tr>
+              <td contenteditable="true" data-idx="${i}" data-field="failure_mode"><strong>${esc(item.failure_mode||'')}</strong></td>
+              <td contenteditable="true" data-idx="${i}" data-field="failure_effect">${esc(item.failure_effect||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="failure_cause">${esc(item.failure_cause||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="severity" class="${(item.severity||0)>=7?'rpn-h':(item.severity||0)>=4?'rpn-m':'rpn-l'}">${item.severity||4}</td>
+              <td>${esc(item.component_name||item.node_name||'')}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderRisk(body, data) {
+  const items = data.items || [];
+  const highRisk = items.filter(i => (i.rpn || 0) >= 80 || i.ap === 'H').length;
+  const totalRPN = items.reduce((s,i) => s + (i.rpn||0), 0);
+  const avgRPN = items.length > 0 ? Math.round(totalRPN / items.length) : 0;
+
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#fee2e2">🎯</div><div><div class="stat-value" style="color:#dc2626">${highRisk}</div><div class="stat-label">高风险项</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fef3c7">📊</div><div><div class="stat-value">${avgRPN}</div><div class="stat-label">平均 RPN</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">📋</div><div><div class="stat-value">${items.length}</div><div class="stat-label">评估项总数</div></div></div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-header">🎯 风险评估矩阵（可编辑）</div>
+      <div class="data-card-body">
+        <table class="editable-table">
+          <thead><tr>
+            <th>失效模式</th><th>S</th><th>预防措施 PC</th><th>O</th><th>探测措施 DC</th><th>D</th><th>RPN</th><th>AP</th>
+          </tr></thead>
+          <tbody>
+            ${items.map((item,i) => {
+              const apClass = item.ap==='H'?'rpn-h':item.ap==='M'?'rpn-m':'rpn-l';
+              const rpnClass = (item.rpn||0)>=80?'rpn-h':(item.rpn||0)>=40?'rpn-m':'rpn-l';
+              return `
+            <tr>
+              <td>${esc(item.failure_mode||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="severity">${item.severity||4}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="prevention_control">${esc(item.prevention_control||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="occurrence">${item.occurrence||5}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="detection_control">${esc(item.detection_control||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="detection">${item.detection||5}</td>
+              <td class="${rpnClass}">${item.rpn||'-'}</td>
+              <td class="${apClass}"><strong>${item.ap||'-'}</strong></td>
+            </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderOptimization(body, data) {
+  const items = data.items || [];
+
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">🔧</div><div><div class="stat-value">${items.length}</div><div class="stat-label">优化措施</div></div></div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-header">🔧 优化措施（可编辑）</div>
+      <div class="data-card-body">
+        <table class="editable-table">
+          <thead><tr>
+            <th>失效模式</th><th>预防措施</th><th>探测措施</th><th>负责人</th><th>目标日期</th><th>状态</th>
+          </tr></thead>
+          <tbody>
+            ${items.map((item,i) => `
+            <tr>
+              <td>${esc(item.failure_mode||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="preventive_action">${esc(item.preventive_action||item.prevention_action||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="detective_action">${esc(item.detective_action||item.detection_action||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="responsible_person">${esc(item.responsible_person||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="target_date">${esc(item.target_date||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="status">${esc(item.status||'')}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderReport(body, data) {
+  const rows = data.report_rows || [];
+  const summary = data.get_summary ? data : data;
+  const highCount = rows.filter(r => r.ap === 'H').length;
+
+  body.innerHTML = `
+    <div class="stats-banner">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">📊</div><div><div class="stat-value">${rows.length}</div><div class="stat-label">报告行数</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fee2e2">🔥</div><div><div class="stat-value" style="color:#dc2626">${highCount}</div><div class="stat-label">高风险项</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#dcfce7">📄</div><div><div class="stat-value">${data.fmea_type||'DFMEA'}</div><div class="stat-label">类型</div></div></div>
+    </div>
+    ${rows.length > 0 ? `
+    <div class="data-card">
+      <div class="data-card-header">📊 DFMEA 完整报告（可编辑）</div>
+      <div class="data-card-body">
+        <table class="editable-table">
+          <thead><tr>
+            <th>关注要素</th><th>功能</th><th>失效模式</th><th>S</th><th>失效原因</th><th>PC</th><th>O</th><th>DC</th><th>D</th><th>RPN</th><th>AP</th><th>优化措施</th><th>负责人</th>
+          </tr></thead>
+          <tbody>
+            ${rows.map((r,i) => {
+              const apClass = r.ap==='H'?'rpn-h':r.ap==='M'?'rpn-m':'rpn-l';
+              const rpnClass = (r.rpn||0)>=80?'rpn-h':(r.rpn||0)>=40?'rpn-m':'rpn-l';
+              return `
+            <tr>
+              <td contenteditable="true" data-idx="${i}" data-field="focus_element">${esc(r.focus_element||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="focus_element_function">${esc(r.focus_element_function||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="failure_mode">${esc(r.failure_mode||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="severity">${r.severity||4}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="failure_cause">${esc(r.failure_cause||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="prevention_control">${esc(r.prevention_control||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="occurrence">${r.occurrence||5}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="detection_control">${esc(r.detection_control||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="detection">${r.detection||5}</td>
+              <td class="${rpnClass}">${r.rpn||'-'}</td>
+              <td class="${apClass}"><strong>${r.ap||'-'}</strong></td>
+              <td contenteditable="true" data-idx="${i}" data-field="preventive_action">${esc(r.preventive_action||'')}</td>
+              <td contenteditable="true" data-idx="${i}" data-field="responsible_person">${esc(r.responsible_person||'')}</td>
+            </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>` : '<div class="empty-state"><p>报告尚未生成，请引导 AI 完成文件化步骤</p></div>'}
+  `;
+}
+
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ═══════════════════════════════════════════════════════════
+// Save: Collect edits and POST to server
+// ═══════════════════════════════════════════════════════════
+async function saveCurrentTab() {
+  const tab = state.currentTab;
+  const data = state.stepData[tab];
+  if (!data || !state.projectId) {
+    showToast('无数据可保存', 'error');
+    return;
+  }
+
+  // Collect edits from contenteditable elements
+  const body = document.getElementById('contentBody');
+  const editables = body.querySelectorAll('[contenteditable="true"]');
+  const edits = {};
+  editables.forEach(el => {
+    const field = el.dataset.field;
+    const idx = el.dataset.idx;
+    if (field && idx !== undefined) {
+      if (!edits[idx]) edits[idx] = {};
+      edits[idx][field] = el.textContent.trim();
+    } else if (field) {
+      edits[field] = el.textContent.trim();
+    }
+  });
+
+  // Apply edits to data
+  const stepName = tab === 'planning' ? '00-planning'
+    : tab === 'structure' ? '01-structure-tree'
+    : tab === 'function' ? '02-function'
+    : tab === 'failure' ? '03-failure'
+    : tab === 'risk' ? '04-risk'
+    : tab === 'optimization' ? '05-optimization'
+    : '06-report';
+
+  let updatedData = JSON.parse(JSON.stringify(data));
+
+  // Merge edits
+  const itemsKey = tab === 'planning' ? null : tab === 'structure' ? 'nodes' : tab === 'report' ? 'report_rows' : 'items';
+  if (itemsKey && updatedData[itemsKey]) {
+    Object.entries(edits).forEach(([idx, fields]) => {
+      const i = parseInt(idx);
+      if (updatedData[itemsKey][i]) {
+        Object.assign(updatedData[itemsKey][i], fields);
+        if (fields.severity && fields.occurrence && fields.detection) {
+          updatedData[itemsKey][i].rpn = parseInt(fields.severity) * parseInt(fields.occurrence) * parseInt(fields.detection);
+        }
+      }
+    });
+  } else {
+    Object.assign(updatedData, edits);
+  }
+
+  try {
+    const resp = await fetch(`${API_BASE}/projects/${state.projectId}/step-data/${stepName}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedData),
+    });
+    if (resp.ok) {
+      state.stepData[tab] = updatedData;
+      showToast('✅ 保存成功', 'success');
+      // Re-render with updated data
+      renderTabContent(tab, updatedData);
+    } else {
+      showToast('保存失败: ' + resp.statusText, 'error');
+    }
+  } catch (e) {
+    showToast('保存失败: ' + e.message, 'error');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Chat Functions
+// ═══════════════════════════════════════════════════════════
+let chatCollapsed = false;
+
+function toggleChat() {
+  chatCollapsed = !chatCollapsed;
+  document.getElementById('chatPanel').style.display = chatCollapsed ? 'none' : '';
+  document.querySelector('.app').style.gridTemplateColumns = chatCollapsed
+    ? 'var(--sidebar-w) 1fr 0px' : 'var(--sidebar-w) 1fr var(--chat-w)';
+}
+
+function addChatMessage(role, content) {
+  state.allMessages.push({ role, content });
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'chat-msg-avatar';
+  avatar.textContent = role === 'user' ? '👤' : '🤖';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-msg-bubble';
+  bubble.innerHTML = simpleMarkdown(content);
+
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function simpleMarkdown(text) {
+  if (!text) return '';
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\n/g, '<br>')
+    .replace(/\|(.+?)\|/g, (m) => {
+      if (m.includes('---')) return '';
+      const cells = m.split('|').filter(c => c.trim());
+      return '<tr>' + cells.map(c => {
+        const trimmed = c.trim();
+        return trimmed.startsWith(' #') || /\*\*/.test(trimmed)
+          ? `<th>${trimmed}</th>` : `<td>${trimmed}</td>`;
+      }).join('') + '</tr>';
+    });
+}
+
+function showTyping() {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg assistant';
+  div.id = 'typing-indicator';
+  div.innerHTML = `<div class="chat-msg-avatar">🤖</div><div class="chat-msg-bubble"><div class="chat-typing"><span></span><span></span><span></span></div></div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || state.isStreaming) return;
+
+  addChatMessage('user', text);
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('chatSendBtn').disabled = true;
+  state.isStreaming = true;
+  document.getElementById('agentStatus').textContent = '思考中...';
+  showTyping();
+
+  try {
+    const runId = crypto.randomUUID ? crypto.randomUUID() : 'run-' + Date.now();
+    const payload = {
+      threadId: state.threadId,
+      runId: runId,
+      state: {},
+      messages: state.allMessages
+        .filter(m => m.role === 'user' || m.role === 'assistant')
+        .map(m => ({
+          id: crypto.randomUUID ? crypto.randomUUID() : 'msg-' + Date.now() + '-' + Math.random(),
+          role: m.role,
+          content: m.content,
+        })),
+      tools: [],
+      context: [],
+      forwardedProps: {},
+    };
+
+    const resp = await fetch(AGUI_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullContent = '';
+
+    hideTyping();
+
+    // Create bot bubble
+    const container = document.getElementById('chatMessages');
+    const botDiv = document.createElement('div');
+    botDiv.className = 'chat-msg assistant';
+    const botAvatar = document.createElement('div');
+    botAvatar.className = 'chat-msg-avatar';
+    botAvatar.textContent = '🤖';
+    const botBubble = document.createElement('div');
+    botBubble.className = 'chat-msg-bubble';
+    botDiv.appendChild(botAvatar);
+    botDiv.appendChild(botBubble);
+    container.appendChild(botDiv);
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || !trimmed.startsWith('data: ')) continue;
+        const dataStr = trimmed.slice(6).trim();
+        if (!dataStr || dataStr === '[DONE]') continue;
+
+        try {
+          const event = JSON.parse(dataStr);
+          const type = event.type || '';
+
+          if (type === 'TEXT_MESSAGE_START') { fullContent = ''; }
+          else if (type === 'TEXT_MESSAGE_CONTENT' || type === 'TEXT_MESSAGE_CHUNK') {
+            fullContent += (event.delta || event.content || '');
+            botBubble.innerHTML = simpleMarkdown(fullContent);
+            container.scrollTop = container.scrollHeight;
+          }
+          else if (type === 'TOOL_CALL_START') {
+            fullContent += `\n\n🔧 执行: **${event.toolCallName || '工具'}**...\n`;
+            botBubble.innerHTML = simpleMarkdown(fullContent);
+          }
+          else if (type === 'TOOL_CALL_RESULT') {
+            fullContent += `✅ 完成\n\n`;
+            botBubble.innerHTML = simpleMarkdown(fullContent);
+          }
+          else if (type === 'RUN_FINISHED' || type === 'RUN_COMPLETED') {
+            if (fullContent) {
+              state.allMessages.push({ role: 'assistant', content: fullContent });
+            }
+            // Auto-detect project creation and load data
+            detectAndReload();
+          }
+          else if (type === 'RUN_ERROR') {
+            botBubble.innerHTML = `<span style="color:#ef4444">❌ 错误: ${event.error || event.message || '未知错误'}</span>`;
+          }
+        } catch (e) { /* ignore parse errors */ }
+      }
+    }
+
+    if (fullContent && !state.allMessages.some(m => m.role === 'assistant' && m.content === fullContent)) {
+      state.allMessages.push({ role: 'assistant', content: fullContent });
+    }
+
+    // Detect project creation from chat content
+    detectAndReload();
+
+  } catch (err) {
+    hideTyping();
+    addChatMessage('assistant', `❌ 连接失败: ${err.message}`);
+  } finally {
+    state.isStreaming = false;
+    document.getElementById('chatSendBtn').disabled = false;
+    document.getElementById('agentStatus').textContent = '在线';
+    document.getElementById('chatInput').focus();
+  }
+}
+
+// Auto-detect project changes and reload data
+async function detectAndReload() {
+  await refreshProjectList();
+
+  try {
+    const resp = await fetch(`${API_BASE}/projects`);
+    if (!resp.ok) return;
+    const projects = await resp.json();
+    if (projects.length === 0) return;
+
+    const latest = projects[0];
+    if (latest.id !== state.projectId) {
+      selectProject(latest);
+    } else if (Object.keys(latest.steps || {}).length > 0) {
+      const expectedStep = state.currentTab === 'planning' ? '00-planning'
+        : state.currentTab === 'structure' ? '01-structure-tree'
+        : state.currentTab === 'function' ? '02-function'
+        : state.currentTab === 'failure' ? '03-failure'
+        : state.currentTab === 'risk' ? '04-risk'
+        : state.currentTab === 'optimization' ? '05-optimization'
+        : '06-report';
+      if (latest.steps[expectedStep]) {
+        loadTabData(state.currentTab);
+      }
+    }
+  } catch (e) { /* silent */ }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Project CRUD
+// ═══════════════════════════════════════════════════════════
+async function refreshProjectList() {
+  try {
+    const resp = await fetch(`${API_BASE}/projects`);
+    const projects = await resp.json();
+    renderProjectList(projects);
+  } catch (e) { /* silent */ }
+}
+
+function renderProjectList(projects) {
+  const listEl = document.getElementById('projectList');
+  if (!projects || projects.length === 0) {
+    listEl.innerHTML = '<div class="project-list-empty">暂无项目，点击 + 新建</div>';
+    return;
+  }
+  listEl.innerHTML = projects.map(p => `
+    <div class="project-list-item${p.id === state.projectId ? ' selected' : ''}"
+         onclick="selectProject(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+      <span class="item-name">📁 ${esc(getProjectDisplayName(p))}</span>
+      <span class="item-badge">${Object.keys(p.steps||{}).length}步</span>
+    </div>
+  `).join('');
+}
+
+function getProjectDisplayName(p) {
+  return p.metaName || p.id.replace(/^proj-\d+/,'').replace(/^proj-/,'项目-');
+}
+
+function selectProject(proj) {
+  state.projectId = proj.id;
+  document.getElementById('projectInfoCard').style.display = '';
+  document.getElementById('projNameText').textContent = getProjectDisplayName(proj);
+  document.getElementById('projType').textContent = (proj.steps && proj.steps['00-planning']) ? '已规划' : '创建中';
+  document.getElementById('projStep').textContent = Object.keys(proj.steps || {}).length + ' 步骤';
+  document.getElementById('btnSave').style.display = '';
+  document.getElementById('btnRefresh').style.display = '';
+  refreshProjectList();
+  loadTabData(state.currentTab);
+  updateStepProgressFromData();
+}
+
+async function onProjectSearch() {
+  const q = document.getElementById('projectSearchInput').value;
+  try {
+    const resp = await fetch(`${API_BASE}/projects/search?q=${encodeURIComponent(q)}`);
+    const projects = await resp.json();
+    renderProjectList(projects);
+  } catch (e) { /* silent */ }
+}
+
+function showCreateDialog() {
+  const existing = document.querySelector('.dialog-overlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'dialog-overlay';
+  overlay.innerHTML = `
+    <div class="dialog-box">
+      <h3>📁 新建项目</h3>
+      <input type="text" id="newProjectName" placeholder="输入项目名称" autofocus>
+      <div class="dialog-actions">
+        <button onclick="this.closest('.dialog-overlay').remove()">取消</button>
+        <button class="primary" onclick="createProject()">创建</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+  setTimeout(() => document.getElementById('newProjectName')?.focus(), 100);
+}
+
+async function createProject() {
+  const name = document.getElementById('newProjectName').value.trim();
+  if (!name) { showToast('请输入项目名称', 'error'); return; }
+
+  try {
+    const resp = await fetch(`${API_BASE}/projects`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name }),
+    });
+    if (!resp.ok) throw new Error(await resp.text());
+    const data = await resp.json();
+    document.querySelector('.dialog-overlay')?.remove();
+    showToast(`项目"${name}"已创建`, 'success');
+    state.projectId = data.id;
+    state.projectName = data.name;
+    detectAndReload();
+  } catch (e) {
+    showToast('创建失败: ' + e.message, 'error');
+  }
+}
+
+function showRenameDialog() {
+  if (!state.projectId) return;
+  const existing = document.querySelector('.dialog-overlay');
+  if (existing) existing.remove();
+
+  const current = document.getElementById('projNameText').textContent;
+  const overlay = document.createElement('div');
+  overlay.className = 'dialog-overlay';
+  overlay.innerHTML = `
+    <div class="dialog-box">
+      <h3>✏️ 重命名项目</h3>
+      <input type="text" id="renameProjectName" value="${esc(current)}" autofocus>
+      <div class="dialog-actions">
+        <button onclick="this.closest('.dialog-overlay').remove()">取消</button>
+        <button class="primary" onclick="renameProject()">确定</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+  document.getElementById('renameProjectName')?.select();
+}
+
+async function renameProject() {
+  const newName = document.getElementById('renameProjectName').value.trim();
+  if (!newName) { showToast('名称不能为空', 'error'); return; }
+
+  try {
+    const resp = await fetch(`${API_BASE}/projects/${state.projectId}/rename?name=${encodeURIComponent(newName)}`);
+    if (!resp.ok) throw new Error(await resp.text());
+    document.querySelector('.dialog-overlay')?.remove();
+    document.getElementById('projNameText').textContent = newName;
+    state.projectName = newName;
+    showToast('已重命名', 'success');
+    refreshProjectList();
+  } catch (e) {
+    showToast('重命名失败: ' + e.message, 'error');
+  }
+}
+
+function confirmDeleteProject() {
+  if (!state.projectId) return;
+  const existing = document.querySelector('.dialog-overlay');
+  if (existing) existing.remove();
+
+  const name = document.getElementById('projNameText').textContent;
+  const overlay = document.createElement('div');
+  overlay.className = 'dialog-overlay';
+  overlay.innerHTML = `
+    <div class="dialog-box">
+      <h3>⚠️ 确认删除</h3>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
+        确定要删除项目 <strong>"${esc(name)}"</strong> 吗？<br>
+        此操作将删除整个项目文件夹及所有数据，不可恢复！
+      </p>
+      <div class="dialog-actions">
+        <button onclick="this.closest('.dialog-overlay').remove()">取消</button>
+        <button class="danger" onclick="deleteProject()">确认删除</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+}
+
+async function deleteProject() {
+  try {
+    const resp = await fetch(`${API_BASE}/projects/${state.projectId}`, {
+      method: 'DELETE',
+    });
+    if (!resp.ok) throw new Error(await resp.text());
+    document.querySelector('.dialog-overlay')?.remove();
+    showToast('项目已删除', 'info');
+    state.projectId = null;
+    state.projectName = null;
+    state.stepData = {};
+    document.getElementById('projectInfoCard').style.display = 'none';
+    document.getElementById('btnSave').style.display = 'none';
+    document.getElementById('btnRefresh').style.display = 'none';
+    document.getElementById('contentBody').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔬</div>
+        <h2>FMEA 智能分析工作台</h2>
+        <p>在右侧对话框与 AI 助手交流，智能体将自动执行 FMEA 七步分析流程。分析结果将在此处展示，你可以直接编辑和保存。</p>
+      </div>`;
+    refreshProjectList();
+  } catch (e) {
+    showToast('删除失败: ' + e.message, 'error');
+  }
+}
+
+// Update step progress based on detected data
+async function updateStepProgressFromData() {
+  if (!state.projectId) return;
+  try {
+    const resp = await fetch(`${API_BASE}/projects`);
+    const projects = await resp.json();
+    const proj = projects.find(p => p.id === state.projectId);
+    if (!proj || !proj.steps) return;
+
+    const stepKeys = ['00-planning', '01-structure-tree', '02-function', '03-failure', '04-risk', '05-optimization', '06-report'];
+    const stepNames = ['planning', 'structure', 'function', 'failure', 'risk', 'optimization', 'report'];
+    
+    stepKeys.forEach((key, i) => {
+      const navItem = document.querySelector(`.step-nav-item[data-step="${stepNames[i]}"]`);
+      if (navItem) {
+        if (proj.steps[key]) {
+          navItem.classList.add('done');
+        }
+      }
+    });
+
+    // Determine max completed step
+    let maxStep = 0;
+    for (let i = stepKeys.length - 1; i >= 0; i--) {
+      if (proj.steps[stepKeys[i]]) { maxStep = i; break; }
+    }
+    state.currentStep = maxStep;
+  } catch (e) { /* silent */ }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Toast
+// ═══════════════════════════════════════════════════════════
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2500);
+}
+
+// ═══════════════════════════════════════════════════════════
+// Auto-resize chat input
+// ═══════════════════════════════════════════════════════════
+document.getElementById('chatInput').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+
+// ═══════════════════════════════════════════════════════════
+// Init
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Welcome message
+  addChatMessage('assistant',
+    '👋 你好！我是 **FMEA 智能分析专家**，将引导你完成 AIAG-VDA 标准的 7 步 DFMEA 全流程。\n\n' +
+    '**开始方式：**\n' +
+    '1. 点击左侧 **+** 按钮新建项目\n' +
+    '2. 或直接在对话框告诉我你要分析的产品\n' +
+    '3. 分析结果将显示在中间的**工作区**，你可以直接编辑和保存\n\n' +
+    '现在，请告诉我你想分析什么产品？'
+  );
+
+  // Load project list
+  refreshProjectList();
+
+  // Try loading existing project
+  detectAndReload();
+
+  // Global keyboard shortcut: Ctrl+S to save
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      if (state.projectId) saveCurrentTab();
+    }
+  });
+});
+</script>
+</body>
+</html>
